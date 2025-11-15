@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MRA – Dashboard</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="/frontend/styles.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/frontend/index.html">Home</a>
+    <a href="/frontend/vehicles.html">Vehicles</a>
+    <a href="/frontend/dashboard.html">Dashboard</a>
+    <a href="/frontend/records.html">Maintenance</a>
+</div>
+
+<h1>DASHBOARD</h1>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h2>Vehicle Information</h2>
+        <button onclick="window.location.href='/frontend/vehicles.html'">
+            Upload/Edit Car Details
+        </button>
+        <button>
+            View/Edit Mileage
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Maintenance & Repairs</h2>
+        <button onclick="window.location.href='/frontend/records.html'">
+            Record New Service/Repair
+        </button>
+        <button>
+            View Service History
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Upcoming Service Reminders</h2>
+        <p>Next Service Due: —</p>
+        <button>
+            View All Service Reminders
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

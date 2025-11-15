@@ -1,0 +1,331 @@
+/* ============================
+   GLOBAL THEME / RESET
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: #0f172a; /* dark blue background */
+    color: #e5e7eb;
+    padding: 20px;
+}
+
+/* ============================
+   LAYOUT CONTAINER
+============================ */
+.page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1f6feb, #22c55e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.navbar-title {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.navbar-links a {
+    color: #e5e7eb;
+    margin-left: 16px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: #60a5fa;
+}
+
+/* ============================
+   HERO SECTION (INDEX PAGE)
+============================ */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero-text h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    color: #f9fafb;
+}
+
+.hero-text p {
+    font-size: 15px;
+    color: #cbd5f5;
+    margin-bottom: 20px;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    font-size: 11px;
+    color: #e5e7eb;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* ============================
+   BUTTONS
+============================ */
+button,
+.btn {
+    background: #1f6feb;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    background: #155ec0;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #64748b;
+    color: #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+/* ============================
+   HERO "CARD" PREVIEW
+============================ */
+.hero-card {
+    background: radial-gradient(circle at top left, #1f6feb 0, #020617 55%);
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    box-shadow: 0 18px 60px rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+}
+
+.hero-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.hero-card-title {
+    font-weight: 600;
+}
+
+.hero-card-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.2);
+    border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.hero-card-list {
+    list-style: none;
+    font-size: 13px;
+}
+
+.hero-card-list li {
+    margin-bottom: 6px;
+}
+
+/* ============================
+   GENERIC CARDS & GRID
+============================ */
+.card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.9);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #f9fafb;
+}
+
+.card p {
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+.dashboard-grid {
+    display: grid;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+@media (min-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================
+   FORMS (USED ON OTHER PAGES)
+============================ */
+form label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin: 10px 0 4px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #020617;
+    color: #e5e7eb;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1f6feb;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+}
+
+/* ============================
+   MESSAGES
+============================ */
+.success {
+    color: #4ade80;
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.error {
+    color: #f97373;
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 13px;
+}
+/* ============================
+   AUTH PAGES (Login / Signup)
+============================ */
+.auth-wrapper {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    padding: 24px 22px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 18px 60px rgba(15, 23, 42, 1);
+}
+
+.auth-card h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: #f9fafb;
+}
+
+.auth-card p {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 18px;
+}
+
+.auth-footer {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #9ca3af;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-footer a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}

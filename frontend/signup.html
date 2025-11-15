@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MRA – Create Account</title>
+    <link rel="stylesheet" href="/frontend/styles.css">
+</head>
+<body>
+<div class="page-container">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <div class="navbar-logo">M</div>
+            <div class="navbar-title">MRA – Maintenance Report App</div>
+        </div>
+        <div class="navbar-links">
+            <a href="/frontend/index.html">Home</a>
+            <a href="/frontend/dashboard.html">Dashboard</a>
+            <a href="/frontend/vehicles.html">Vehicles</a>
+        </div>
+    </div>
+
+    <!-- SIGNUP CARD CENTERED -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Sign up for MRA</h1>
+            <p>Create an account to start tracking your vehicle maintenance.</p>
+
+            <form id="signup-form">
+                <label for="email">Email address</label>
+                <input id="email" type="email" required placeholder="you@example.com">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" required placeholder="At least 10 characters">
+
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" type="password" required placeholder="Re-enter your password">
+
+                <label for="phone">Phone number (optional)</label>
+                <input id="phone" type="tel" placeholder="(555) 555-5555">
+
+                <label style="display:flex; align-items:flex-start; gap:8px; margin-top:12px;">
+                    <input id="tos" type="checkbox" style="width:auto; margin-top:3px;">
+                    <span style="font-size:13px;">
+                        I agree to the
+                        <a href="#" style="color:#60a5fa; text-decoration:none;">Terms of Service</a>.
+                    </span>
+                </label>
+
+                <button type="submit" style="width: 100%; margin-top: 18px;">
+                    Create Account
+                </button>
+
+                <p id="signup-message" class="error" style="display:none; margin-top:10px;"></p>
+                <p id="signup-success" class="success" style="display:none; margin-top:10px;"></p>
+            </form>
+
+            <div class="auth-footer">
+                <span>Already have an account?</span>
+                <a href="/frontend/login.html">Log in</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const emailEl = document.getElementById("email");
+        const passEl = document.getElementById("password");
+        const confEl = document.getElementById("confirm");
+        const phoneEl = document.getElementById("phone");
+        const tosEl = document.getElementById("tos");
+
+        const msgErr = document.getElementById("signup-message");
+        const msgOk = document.getElementById("signup-success");
+
+        msgErr.style.display = "none";
+        msgOk.style.display = "none";
+
+        const email = emailEl.value.trim();
+        const password = passEl.value;
+        const confirm = confEl.value;
+        const phone = phoneEl.value.trim();   // not used yet on backend
+        const tosChecked = tosEl.checked;
+
+        // ----- FRONT-END VALIDATION (like your Create Account class) -----
+        if (!email) {
+            showError("Please enter a valid email address.");
+            return;
+        }
+        // basic email format check – HTML type=email also helps
+        if (!email.includes("@") || !email.includes(".")) {
+            showError("Please enter a valid email address.");
+            return;
+        }
+        if (password !== confirm) {
+            showError("Passwords do not match.");
+            return;
+        }
+        if (password.length < 10) {
+            showError("Password must be at least 10 characters.");
+            return;
+        }
+        if (!tosChecked) {
+            showError("You must agree to the Terms of Service.");
+            return;
+        }
+
+        // build payload for backend
+        // your FastAPI UserCreate has: email, password, name (optional)
+        const body = {
+            email: email,
+            password: password,
+            name: email.split("@")[0]       // simple default; you can change later
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/users/`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                const detail = data.detail || "Unable to create account.";
+                showError(detail);
+                return;
+            }
+
+            msgOk.textContent = "Account created successfully! Redirecting to login…";
+            msgOk.style.display = "block";
+
+            setTimeout(() => {
+                window.location.href = "/frontend/login.html";
+            }, 1200);
+
+        } catch (err) {
+            console.error(err);
+            showError("Network error. Please try again.");
+        }
+
+        function showError(text) {
+            msgErr.textContent = text;
+            msgErr.style.display = "block";
+        }
+    });
+</script>
+</body>
+</html>

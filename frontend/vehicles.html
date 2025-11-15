@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MRA – Vehicles</title>
+</head>
+<link rel="stylesheet" href="/frontend/styles.css">
+
+<body>
+  <h1>Your Vehicles</h1>
+
+  <!-- Add Vehicle Form -->
+  <section>
+    <h2>Add Vehicle</h2>
+    <form id="vehicle-form">
+      <!-- For now, hardcode user_id = 1 -->
+      <input type="hidden" id="user_id" value="1">
+
+      <label>
+        Make:
+        <input type="text" id="make" required>
+      </label><br>
+
+      <label>
+        Model:
+        <input type="text" id="model" required>
+      </label><br>
+
+      <label>
+        Year:
+        <input type="number" id="year" required>
+      </label><br>
+
+      <label>
+        VIN:
+        <input type="text" id="vin" required>
+      </label><br>
+
+      <label>
+        License Plate:
+        <input type="text" id="license_plate" required>
+      </label><br><br>
+
+      <button type="submit">Add Vehicle</button>
+    </form>
+
+    <p id="message"></p>
+  </section>
+
+  <hr>
+
+  <!-- Vehicle List -->
+  <section>
+    <h2>Vehicle List</h2>
+    <ul id="vehicle-list"></ul>
+  </section>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    async function fetchVehicles() {
+      const userId = document.getElementById("user_id").value;
+      const res = await fetch(`${API_BASE}/vehicles/by-user/${userId}`);
+      if (!res.ok) {
+        console.error("Failed to fetch vehicles");
+        return;
+      }
+      const vehicles = await res.json();
+      const list = document.getElementById("vehicle-list");
+      list.innerHTML = "";
+
+      vehicles.forEach(v => {
+        const li = document.createElement("li");
+        li.textContent = `${v.year} ${v.make} ${v.model} [${v.license_plate}]`;
+        list.appendChild(li);
+      });
+    }
+
+    async function handleAddVehicle(event) {
+      event.preventDefault();
+
+      const userId = Number(document.getElementById("user_id").value);
+      const make = document.getElementById("make").value;
+      const model = document.getElementById("model").value;
+      const year = Number(document.getElementById("year").value);
+      const vin = document.getElementById("vin").value;
+      const licensePlate = document.getElementById("license_plate").value;
+
+      const body = {
+        user_id: userId,
+        make: make,
+        model: model,
+        year: year,
+        vin: vin,
+        license_plate: licensePlate
+      };
+
+      const res = await fetch(`${API_BASE}/vehicles/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      const msg = document.getElementById("message");
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        msg.textContent = "Error adding vehicle: " + (errorData.detail || res.statusText);
+        msg.style.color = "red";
+        return;
+      }
+
+      msg.textContent = "Vehicle added successfully!";
+      msg.style.color = "green";
+
+      // Clear form
+      document.getElementById("vehicle-form").reset();
+      // Reload list
+      fetchVehicles();
+    }
+
+    document.getElementById("vehicle-form").addEventListener("submit", handleAddVehicle);
+
+    // Load vehicles on page load
+    document.addEventListener("DOMContentLoaded", fetchVehicles);
+  </script>
+</body>
+</html>

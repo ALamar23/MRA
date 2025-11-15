@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MRA – Login</title>
+    <link rel="stylesheet" href="/frontend/styles.css">
+</head>
+<body>
+<div class="page-container">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <div class="navbar-logo">M</div>
+            <div class="navbar-title">MRA – Maintenance Report App</div>
+        </div>
+        <div class="navbar-links">
+            <a href="/frontend/index.html">Home</a>
+            <a href="/frontend/dashboard.html">Dashboard</a>
+            <a href="/frontend/vehicles.html">Vehicles</a>
+        </div>
+    </div>
+
+    <!-- LOGIN CARD CENTERED -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Secure Login</h1>
+            <p>Sign in to manage your vehicles, maintenance records, and reminders.</p>
+
+            <form id="login-form">
+                <label for="email">Email address</label>
+                <input id="email" type="email" required placeholder="you@example.com">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" required placeholder="Enter your password">
+
+                <button type="submit" style="width: 100%; margin-top: 16px;">
+                    Log In
+                </button>
+
+                <p id="login-message" class="error" style="display:none;"></p>
+            </form>
+
+            <div class="auth-footer">
+                <a href="#">Forgot password?</a>
+                <span>
+                    No account?
+                    <a href="/frontend/signup.html">Create one</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ⚠️ TEMP: This just simulates login for now.
+    // Later we’ll hook this up to a real FastAPI /login endpoint.
+    const API_BASE = "http://127.0.0.1:8000";
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const msg = document.getElementById("login-message");
+
+        msg.style.display = "none";
+
+        if (!email || !password) {
+            msg.textContent = "Please fill in both email and password.";
+            msg.style.display = "block";
+            return;
+        }
+
+        // ---------- PLACEHOLDER BEHAVIOR ----------
+        // Right now, we just accept anything and "log you in".
+        // You can replace this later with a real API call.
+        console.log("Login attempt:", { email, password });
+
+        // Example of where a real request would go:
+        // const res = await fetch(`${API_BASE}/auth/login`, { ... })
+
+        // Simulate success:
+        window.location.href = "/frontend/dashboard.html";
+    });
+</script>
+</body>
+</html>
